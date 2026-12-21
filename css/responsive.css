@@ -1,0 +1,18 @@
+/* Responsive adjustments kept separate from core component styles. */
+@media (max-width: 767px) {
+  #hero .sanskrit-invocation {
+    top: 18px;
+    max-width: calc(100% - 120px);
+    left: 14px;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,8 +1,34 @@
 # 🪔 Wedding Invite — Interactive Hindi Wedding Invitation
 
-A single-file, mobile-first, animated digital wedding invitation in Hindi (Devanagari), with a temple-door entrance, an envelope that opens into a full-screen invitation card, a multi-event schedule carousel, venue map and background music.
+A mobile-first, animated digital wedding invitation in Hindi (Devanagari), with a temple-door entrance, an envelope that opens into a full-screen invitation card, a multi-event schedule carousel, venue map and background music.
 
-No build step. No framework. One `index.html` plus your media files.
+No build step. No framework. It uses vanilla JavaScript ES modules for GitHub Pages compatibility.
+
+## Modular project structure
+
+```text
+index.html
+css/
+  style.css
+  typography.css
+  responsive.css
+js/
+  wedding-data.js
+  main.js
+  animations.js
+  calendar.js
+assets/
+  images/
+  videos/
+  audio/
+  icons/
+```
+
+## Edit wedding details
+
+For names, dates, family details, events, venues, media, RSVP settings and social metadata, edit only `js/wedding-data.js`. The file contains descriptive comments for non-developer editing. Do not copy wedding details into `index.html`, CSS or animation modules.
+
+The site runs directly on GitHub Pages. A build tool or backend is not required.
 
 **Live demo:** https://thesurajdev.github.io/wedding-invite/
 

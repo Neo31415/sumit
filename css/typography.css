@@ -1,0 +1,10 @@
+/* Typography, colors and font usage shared across the invitation. */
+.hindi-text {
+  letter-spacing: normal !important;
+  line-height: 1.9;
+  word-spacing: 0.12em;
+}
+
+.font-display { font-family: 'Yatra One', cursive; }
+.font-body { font-family: 'Mukta', sans-serif; }
+.font-serif { font-family: 'Cormorant Garamond', serif; }
