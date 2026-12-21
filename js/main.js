@@ -34,7 +34,7 @@ import { weddingData as CONFIG } from './wedding-data.js';
   setText('preloaderTitle', CONFIG.event.titleHindi);
   setText('inviteCardTitle', CONFIG.event.titleHindi);
   setText('inviteCardNames', CONFIG.couple.groomName + ' ❋ ' + CONFIG.couple.brideName);
-  setText('inviteSealLetter', (CONFIG.couple.groomName || '').charAt(0));
+  setText('inviteSealLetter', CONFIG.couple.monogram || ((CONFIG.couple.groomName || '').charAt(0) + ' & ' + (CONFIG.couple.brideName || '').charAt(0)));
   setText('blessingsLine', CONFIG.hosts.blessingsLine);
   setText('invitationNote', CONFIG.hosts.invitationNote);
 
@@ -44,7 +44,7 @@ import { weddingData as CONFIG } from './wedding-data.js';
   var introNames = document.getElementById('introNames');
   if (introNames) {
     introNames.innerHTML = (CONFIG.couple.groomName || '') +
-      ' <span class="font-display not-italic text-marigold-light mx-3">❋</span> ' +
+      ' <span class="invitation-serif text-marigold-light mx-3">❋</span> ' +
       (CONFIG.couple.brideName || '');
   }
 
@@ -54,7 +54,7 @@ import { weddingData as CONFIG } from './wedding-data.js';
     var cityLine = CONFIG.event.cityLine || '';
     introDateCityEl.innerHTML =
       (dateDisplay ? '<span class="date-scratch" id="dateScratch"><span class="date-scratch-value tracking-[2px]">' + dateDisplay + '</span><canvas class="date-scratch-layer" aria-label="Scratch to reveal the wedding date"></canvas><span class="date-scratch-hint">SCRATCH TO REVEAL</span></span>' : '') +
-      (cityLine ? '<span class="hindi-text tracking-normal block mt-2">' + cityLine + '</span>' : '');
+      (cityLine ? '<span class="font-body tracking-normal block mt-2">' + cityLine + '</span>' : '');
 
     // Interactive scratch layer: works with mouse, touch and stylus.
     var scratchWrap = document.getElementById('dateScratch');
@@ -73,8 +73,8 @@ import { weddingData as CONFIG } from './wedding-data.js';
         scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         var gradient = scratchCtx.createLinearGradient(0, 0, rect.width, rect.height);
         gradient.addColorStop(0, '#F7E6B5');
-        gradient.addColorStop(.48, '#C9A34E');
-        gradient.addColorStop(1, '#9B7330');
+        gradient.addColorStop(.48, '#B69A65');
+        gradient.addColorStop(1, '#77745B');
         scratchCtx.globalCompositeOperation = 'source-over';
         scratchCtx.fillStyle = gradient;
         scratchCtx.fillRect(0, 0, rect.width, rect.height);
@@ -148,6 +148,9 @@ import { weddingData as CONFIG } from './wedding-data.js';
   setText('footerLine', CONFIG.footer.line);
   setText('footerCoupleDate', [CONFIG.couple.coupleShort, CONFIG.event.dateDisplay].filter(Boolean).join(' · '));
   setText('warmWelcome', CONFIG.hosts.warmWelcome);
+  setText('entranceKicker', CONFIG.hosts.entranceKicker);
+  setText('entranceTitle', CONFIG.hosts.entranceTitle || (CONFIG.couple.groomName + ' & ' + CONFIG.couple.brideName));
+  setText('entranceActionLabel', CONFIG.hosts.entranceAction);
 
   var introImg = document.getElementById('introImage');
   if (introImg) {
@@ -314,11 +317,11 @@ import { weddingData as CONFIG } from './wedding-data.js';
         b.type = 'button';
         b.className = 'group rounded-xl px-5 py-4 border transition-all duration-300 text-left ' +
           (active
-            ? 'bg-white/70 border-marigold/60 shadow-[0_10px_30px_rgba(58,11,18,0.10)]'
+            ? 'bg-white/70 border-marigold/60 shadow-[0_10px_30px_rgba(50,21,27,0.10)]'
             : 'bg-transparent border-brass/20 hover:bg-white/40 hover:border-brass/40');
         b.innerHTML =
-          '<div class="flex items-center gap-3"><span class="font-display text-sm"></span><span class="hindi-text font-display text-lg"></span></div>' +
-          '<div class="hindi-text text-sm text-ink/60 mt-0.5 pl-8"></div>';
+          '<div class="flex items-center gap-3"><span class="font-body text-sm"></span><span class="font-display text-lg"></span></div>' +
+          '<div class="font-body text-sm text-ink/60 mt-0.5 pl-8"></div>';
         var spans = b.querySelectorAll('span');
         spans[0].textContent = '0' + (idx + 1);
         spans[0].className += active ? ' text-marigold' : ' text-brass/60';
@@ -543,7 +546,7 @@ import { weddingData as CONFIG } from './wedding-data.js';
   setTimeout(function () {
     if (preloader) preloader.classList.add('hide');
     if (site) site.classList.add('reveal');
-  }, 6000);
+  }, 1400);
 
   // ---------------------------------------------------------------------
   // 6. DOOR + BACKGROUND MUSIC
@@ -613,7 +616,7 @@ import { weddingData as CONFIG } from './wedding-data.js';
   var musicToggleIcon = document.getElementById('musicToggleIcon');
   function syncMusicControl() {
     [bgAudioEl, bgAudioSecondaryEl].forEach(function (audio) { if (audio) audio.muted = musicMuted; });
-    if (musicToggleText) musicToggleText.textContent = musicMuted ? 'Unmute Music' : 'Mute Music';
+    if (musicToggleText) musicToggleText.textContent = musicMuted ? 'Unmute' : 'Mute';
     if (musicToggleIcon) musicToggleIcon.textContent = musicMuted ? '♪̸' : '♫';
     if (musicToggle) {
       musicToggle.setAttribute('aria-label', musicMuted ? 'Unmute background music' : 'Mute background music');
@@ -633,6 +636,7 @@ import { weddingData as CONFIG } from './wedding-data.js';
   function openDoor() {
     if (opened) return;
     opened = true;
+    doorScene.classList.add('entering');
     playBackgroundMusic();
     var video = document.getElementById('palaceOpeningVideo');
     var hint = document.getElementById('palaceTapHint');
@@ -644,9 +648,12 @@ import { weddingData as CONFIG } from './wedding-data.js';
       video.addEventListener('error', finish, {once:true});
       video.currentTime = 0;
       var promise = video.play();
-      if (promise && promise.catch) promise.catch(finish);
+      if (promise && promise.catch) promise.catch(function (error) {
+        console.warn('Palace entrance playback unavailable:', error);
+        finish();
+      });
     } else finish();
-    setTimeout(finish, 9000);
+    setTimeout(finish, 5500);
   }
 
   // Page cannot scroll until the invitation is opened from the envelope.
@@ -740,7 +747,7 @@ import { weddingData as CONFIG } from './wedding-data.js';
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         var dark = entry.target.classList.contains('bg-maroon-deep') || entry.target.tagName.toLowerCase() === 'footer';
-        themeMeta.setAttribute('content', dark ? '#3A0B12' : '#F6EEDD');
+        themeMeta.setAttribute('content', dark ? '#32151B' : '#F7F2E9');
       });
     }, { threshold: 0.5 });
     snapSections.forEach(function (s) { themeObserver.observe(s); });

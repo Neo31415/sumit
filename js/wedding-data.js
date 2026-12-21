@@ -10,6 +10,7 @@ export const weddingData = {
     brideName: "Nikita",
     groomName: "Sumit",
     coupleShort: "Sumit weds Nikita",
+    monogram: "S & N",
     bridePhoto: "assets/images/image1.jpg",
     bridePhotoAlt: "Nikita and Sumit",
     eventPhotos: []
@@ -22,7 +23,10 @@ export const weddingData = {
     welcomeMessage: "May Lord Ganesha, radiant as a million suns, remove every obstacle and bless all that we do.",
     openingTagline: "Auspicious beginnings, joyful celebrations",
     warmWelcome: "We warmly invite you to celebrate this special occasion with us.",
-    venueWelcome: "Your presence will make this celebration even more special. We look forward to welcoming you."
+    venueWelcome: "Your presence will make this celebration even more special. We look forward to welcoming you.",
+    entranceKicker: "Wedding Celebration",
+    entranceTitle: "",
+    entranceAction: "Enter the Celebration"
   },
 
   family: {

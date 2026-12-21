@@ -1,10 +1,53 @@
-/* Typography, colors and font usage shared across the invitation. */
+/* Central type styles. */
+:root {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', sans-serif;
+  --font-hindi: 'Noto Serif Devanagari', serif;
+}
+
+body,
+.font-body {
+  font-family: var(--font-sans);
+}
+
+.font-display,
+.font-serif {
+  font-family: var(--font-serif);
+}
+
 .hindi-text {
+  font-family: var(--font-hindi);
   letter-spacing: normal !important;
   line-height: 1.9;
   word-spacing: 0.12em;
 }
 
-.font-display { font-family: 'Yatra One', cursive; }
-.font-body { font-family: 'Mukta', sans-serif; }
-.font-serif { font-family: 'Cormorant Garamond', serif; }
+h1, h2, h3,
+.invitation-serif {
+  font-family: var(--font-serif);
+}
+
+p, a, button, label,
+small,
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.invitation-serif,
+.font-display {
+  font-family: var(--font-serif) !important;
+  font-style: normal;
+}
+
+#introNames,
+#warmWelcome,
+#familyGroomName,
+#familyBrideName,
+.story-heading,
+.story-event .event-name,
+#ceremonyTitle,
+#letterTitle,
+#letterNames {
+  font-family: var(--font-serif) !important;
+  font-style: normal;
+}
