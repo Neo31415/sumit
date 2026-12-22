@@ -201,7 +201,7 @@ iframe { width: 100%; height: 100%; }
   .calendar-grid .wedding-day{background:#32151B;color:#E9DDC6;font-weight:800;box-shadow:0 3px 10px rgba(122,30,43,.25);}
   .rsvp-button{font-family:'Manrope',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#32151B;color:#E9DDC6;border:1px solid #B69A65;border-radius:999px;padding:13px 24px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:none;box-shadow:0 8px 20px rgba(50,21,27,.2);transition:transform .2s,background .2s;}
   .rsvp-button:active{transform:scale(.97);}
-  @media(prefers-reduced-motion:no-preference){.story-event{animation:storyRise .65s both;} .story-event:nth-child(2){animation-delay:.08s}.story-event:nth-child(3){animation-delay:.16s}@keyframes storyRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @media(prefers-reduced-motion:no-preference){.story-event{animation:storyRise .65s both;} .story-event:nth-child(2){animation-delay:.08s}.story-event:nth-child(3){animation-delay:.16s}@keyframes storyRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}}
 
   /* ---------- Scroll reveal ---------- */
   .js-parallax-item{ opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s cubic-bezier(.16,.8,.3,1); }

@@ -30,7 +30,7 @@ export const weddingData = {
   },
 
   family: {
-    heading: "Mehndi & Haldi, Wedding",
+    heading: "Mehendi · Haldi · Wedding",
     groom: {
       label: "GROOM'S FAMILY",
       parents: "Late Shri Pramod Aggarwal & Smt. Rajni Aggarwal",
@@ -64,31 +64,33 @@ export const weddingData = {
     events: [
       {
         title: "Haldi Ceremony",
-        titleEnglish: "HALDI CEREMONY",
+        // titleEnglish = venue name shown under the ceremony title.
+        titleEnglish: "Residence",
+        // address = optional line shown below the venue name (leave "" to hide it).
+        address: "",
         dateDisplay: "19 February 2027, Friday",
         dateISO: "2027-02-19T11:00:00+05:30",
         timeDisplay: "11:00 AM",
-        venueLine: "Residence",
         mapLink: "https://maps.app.goo.gl/asoWzb7JmiHFwL8NA",
         photo: ""
       },
       {
         title: "Mehendi Ceremony",
-        titleEnglish: "MEHANDI CEREMONY",
+        titleEnglish: "Residence",
+        address: "",
         dateDisplay: "19 February 2027, Friday",
         dateISO: "2027-02-19T18:00:00+05:30",
         timeDisplay: "6:00 PM",
-        venueLine: "Residence",
         mapLink: "https://maps.app.goo.gl/asoWzb7JmiHFwL8NA",
         photo: ""
       },
       {
         title: "Wedding Ceremony",
-        titleEnglish: "WEDDING CEREMONY",
+        titleEnglish: "Kangana Grand Banquet",
+        address: "Opposite Metro Pillar 695, Near Uttam Nagar West Metro Station, Delhi – 110059",
         dateDisplay: "20 February 2027, Saturday",
         dateISO: "2027-02-20T19:00:00+05:30",
         timeDisplay: "7:00 PM",
-        venueLine: "Kangana Grand Banquet",
         mapLink: "https://maps.app.goo.gl/bRyBuKApFEE5hXqc8",
         photo: ""
       }
@@ -103,7 +105,7 @@ export const weddingData = {
     palacePoster: "assets/images/palace-poster.jpg",
     bgMusicPrimary: "assets/audio/ganesh_mantra.mp3",
     bgMusicSecondary: "assets/audio/wedding_song.mp3",
-    ogImage: "assets/images/og-image.jpg"
+    ogImage: "assets/images/og-image.png"
   },
 
   rsvp: {
@@ -123,7 +125,7 @@ export const weddingData = {
     siteName: "Wedding Invitation",
     title: "Wedding Invitation | Sumit & Nikita",
     description: "20 February 2027 • New Delhi — You are warmly invited to celebrate with us.",
-    url: "https://thesurajdev.github.io/wedding-invite/",
+    url: "https://neo31415.github.io/sumit/",
     locale: "en_IN",
     imageAlt: "Wedding invitation for Sumit and Nikita",
     imageWidth: "1200",

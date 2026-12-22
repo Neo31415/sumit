@@ -7,24 +7,27 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="msapplication-navbutton-color" content="#32151B">
-<title>Wedding Invitation</title>
-<meta name="description" content="">
+<title>Wedding Invitation | Sumit &amp; Nikita</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- Social crawlers (WhatsApp, Telegram, Facebook) do not run JavaScript, so these tags must be
+     static. js/main.js refreshes them from js/wedding-data.js for browsers; keep both in sync. -->
+<meta name="description" content="20 February 2027 • New Delhi — You are warmly invited to celebrate with us.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="">
-<meta property="og:title" content="">
-<meta property="og:description" content="">
-<meta property="og:url" content="">
-<meta property="og:image" content="">
-<meta property="og:image:secure_url" content="">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="">
-<meta property="og:image:height" content="">
-<meta property="og:image:alt" content="">
-<meta property="og:locale" content="">
+<meta property="og:site_name" content="Wedding Invitation">
+<meta property="og:title" content="Wedding Invitation | Sumit &amp; Nikita">
+<meta property="og:description" content="20 February 2027 • New Delhi — You are warmly invited to celebrate with us.">
+<meta property="og:url" content="https://neo31415.github.io/sumit/">
+<meta property="og:image" content="https://neo31415.github.io/sumit/assets/images/og-image.png">
+<meta property="og:image:secure_url" content="https://neo31415.github.io/sumit/assets/images/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wedding invitation for Sumit and Nikita">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="">
-<meta name="twitter:description" content="">
-<meta name="twitter:image" content="">
+<meta name="twitter:title" content="Wedding Invitation | Sumit &amp; Nikita">
+<meta name="twitter:description" content="20 February 2027 • New Delhi — You are warmly invited to celebrate with us.">
+<meta name="twitter:image" content="https://neo31415.github.io/sumit/assets/images/og-image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
@@ -261,7 +264,7 @@
       <div class="hidden md:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_45%,_rgba(122,30,43,0.10)_100%)]"></div>
     </div>
 
-    <div class="font-body js-parallax-item text-[11px] sm:text-xs tracking-[0.16em] text-marigold mb-2">Wedding Functions</div>
+    <div class="font-body js-parallax-item text-[11px] sm:text-xs tracking-[0.16em] text-marigold mb-2">The Celebrations</div>
     <h2 class="js-parallax-item font-display text-[clamp(1.7rem,4vw,2.8rem)] text-maroon-deep mb-3">Wedding Functions</h2>
     <div class="js-parallax-item flex items-center justify-center gap-3 mb-8 md:mb-12">
       <span class="w-10 h-px bg-marigold/60"></span>
@@ -288,34 +291,35 @@
           </div>
 
           <h3 id="ceremonyTitle" class="font-display text-2xl md:text-3xl text-maroon mb-1.5 mt-2"></h3>
-          <p id="ceremonyTitleEnglish" class="font-body text-xs md:text-[13px] tracking-[0.14em] text-marigold/90 mb-4 sm:mb-5"></p>
+          <p id="ceremonyVenueName" class="font-body text-xs md:text-[13px] tracking-[0.14em] uppercase text-marigold/90 mb-1.5"></p>
+          <p id="ceremonyAddress" class="font-body text-xs md:text-sm leading-relaxed text-ink/60 max-w-[17rem] md:max-w-sm mx-auto mb-4 sm:mb-5"></p>
 
           <div class="w-10 h-px bg-brass/50 mx-auto mb-4 sm:mb-5"></div>
 
           <p id="ceremonyDate" class="font-body font-semibold text-base md:text-lg text-ink mb-1.5"></p>
           <p id="ceremonyTime" class="font-body text-sm md:text-base text-ink/70 mb-4 sm:mb-5"></p>
 
+          <div class="flex flex-col items-center gap-4 md:gap-5">
           <a id="ceremonyVenueLink" href="#" target="_blank" rel="noopener noreferrer"
-             aria-label="Open ceremony location in Google Maps"
+             aria-label="Get directions in Google Maps"
              class="inline-flex items-center gap-2 text-sm md:text-base text-maroon/80 bg-marigold/10 px-4 py-2 rounded-full border border-marigold/20 hover:bg-marigold/20 hover:border-marigold/50 hover:shadow-md transition-all duration-300 cursor-pointer">
-            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/>
-              <circle cx="12" cy="10" r="2.4"/>
+            <!-- Map-pin symbol: red teardrop with a white centre, instantly read as "location". -->
+            <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" aria-hidden="true">
+              <path d="M12 2C7.6 2 4 5.5 4 9.8c0 5.6 6.4 11.4 7.2 12.1a1.2 1.2 0 0 0 1.6 0C13.6 21.2 20 15.4 20 9.8 20 5.5 16.4 2 12 2Z" fill="#D93025"/>
+              <circle cx="12" cy="9.8" r="3.1" fill="#fff"/>
             </svg>
-            <span id="ceremonyVenueLine" class="font-body"></span>
-            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M7 17 17 7M7 7h10v10"/>
-            </svg>
+            <span class="font-body font-semibold tracking-wide">Get Directions</span>
           </a>
 
           <a id="addToCalendarBtn" href="#" target="_blank" rel="noopener"
-             class="mt-5 sm:mt-4 md:mt-6 inline-flex items-center gap-2 bg-maroon hover:bg-maroon-light border border-brass-light/40 transition-all duration-300 hover:shadow-[0_6px_22px_rgba(232,150,31,0.4)] text-cream text-xs md:text-sm px-4 md:px-5 py-2.5 rounded-full">
+             class="inline-flex items-center gap-2 bg-maroon hover:bg-maroon-light border border-brass-light/40 transition-all duration-300 hover:shadow-[0_6px_22px_rgba(232,150,31,0.4)] text-cream text-xs md:text-sm px-4 md:px-5 py-2.5 rounded-full">
             <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="3" y="5" width="18" height="16" rx="2"/>
               <path d="M8 3v4M16 3v4M3 10h18"/>
             </svg>
             Add to Calendar
           </a>
+          </div>
         </div>
 
         <div class="flex items-center justify-center gap-4 mt-8">

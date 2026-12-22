@@ -206,10 +206,10 @@ import { weddingData as CONFIG } from './wedding-data.js';
     (CONFIG.schedule.events || []).forEach(function (ev) {
       var card = document.createElement('article');
       card.className = 'story-event';
-      var title = document.createElement('div'); title.className = 'event-name'; title.textContent = ev.titleEnglish || ev.title || 'Celebration';
+      var title = document.createElement('div'); title.className = 'event-name'; title.textContent = ev.title || 'Celebration';
       var date = document.createElement('div'); date.className = 'event-date mt-1'; date.textContent = ev.dateDisplay || '';
       var time = document.createElement('div'); time.className = 'event-meta mt-2'; time.textContent = ev.timeDisplay || '';
-      var place = document.createElement('div'); place.className = 'event-meta'; place.textContent = ev.venueLine || '';
+      var place = document.createElement('div'); place.className = 'event-meta'; place.textContent = [ev.titleEnglish, ev.address].filter(Boolean).join(', ');
       card.appendChild(title); card.appendChild(date); card.appendChild(time); card.appendChild(place);
       timeline.appendChild(card);
     });
@@ -284,11 +284,14 @@ import { weddingData as CONFIG } from './wedding-data.js';
       if (isNaN(start.getTime())) return '#';
       var end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
       var title = encodeURIComponent(
-        (ev.titleEnglish || ev.title || 'Wedding Event') + ' — ' +
+        (ev.title || 'Wedding Event') + ' — ' +
         (CONFIG.couple.brideName || '') + ' & ' + (CONFIG.couple.groomName || '')
       );
-      var location = encodeURIComponent(ev.venueLine || [CONFIG.venue.name, CONFIG.venue.address].filter(Boolean).join(', '));
-      var details = encodeURIComponent(ev.titleEnglish || ev.title || '');
+      var location = encodeURIComponent(
+        [ev.titleEnglish, ev.address].filter(Boolean).join(', ') ||
+        [CONFIG.venue.name, CONFIG.venue.address].filter(Boolean).join(', ')
+      );
+      var details = encodeURIComponent(ev.title || '');
       return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + title +
         '&dates=' + toGCalDate(start) + '/' + toGCalDate(end) +
         '&details=' + details + '&location=' + location;
@@ -350,13 +353,18 @@ import { weddingData as CONFIG } from './wedding-data.js';
       if (!ev) return;
       updateHint();
       setText('ceremonyTitle', ev.title);
-      setText('ceremonyTitleEnglish', ev.titleEnglish);
+      // titleEnglish holds the venue name; address is an optional line below it.
+      setText('ceremonyVenueName', ev.titleEnglish || '');
+      var addressEl = document.getElementById('ceremonyAddress');
+      if (addressEl) {
+        addressEl.textContent = ev.address || '';
+        addressEl.style.display = ev.address ? '' : 'none';
+      }
       setText('ceremonyDate', ev.dateDisplay);
       setText('ceremonyTime', ev.timeDisplay);
-      setText('ceremonyVenueLine', ev.venueLine);
       if (venueLink) {
         venueLink.href = ev.mapLink || CONFIG.venue.mapLink || '#';
-        venueLink.setAttribute('aria-label', 'Open ' + (ev.venueLine || 'ceremony location') + ' in Google Maps');
+        venueLink.setAttribute('aria-label', 'Get directions to ' + (ev.titleEnglish || 'the ceremony location') + ' in Google Maps');
         venueLink.setAttribute('title', 'Open location in Google Maps');
       }
       if (calBtn) calBtn.href = buildCalendarLink(ev);

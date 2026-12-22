@@ -155,6 +155,10 @@ All content lives in one place, the `<script id="wedding-config" type="applicati
 | `venue.mapLink` | Link used by **Get Directions** (a Google Maps share link works well). |
 | `venue.parkingNote` | Optional extra line under the address. |
 | `schedule.events[]` | One carousel card per entry. Add as many as you like. |
+| `events[].title` | Ceremony name shown as the card heading. |
+| `events[].titleEnglish` | **Venue name** shown under the heading. |
+| `events[].address` | Optional venue address shown under the venue name. Leave `""` to hide it. |
+| `events[].mapLink` | Link opened by the red map-pin **Get Directions** button. |
 | `events[].dateISO` | Start time with timezone offset, used by **Add to Calendar** (default duration 3 hours). |
 | `media.*` | Image, video and audio paths or URLs. Leave a value empty to skip it safely. |
 | `footer.line` | Closing blessing in the footer. |

@@ -49,9 +49,12 @@ export function buildGoogleCalendarLink(event, weddingData) {
   if (Number.isNaN(start.getTime())) return '#';
   const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
   const format = (date) => date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-  const title = encodeURIComponent(`${event.titleEnglish || event.title || 'Wedding Event'} — ${weddingData.couple.brideName} & ${weddingData.couple.groomName}`);
-  const location = encodeURIComponent(event.venueLine || [weddingData.venue.name, weddingData.venue.address].filter(Boolean).join(', '));
-  const details = encodeURIComponent(event.titleEnglish || event.title || '');
+  const title = encodeURIComponent(`${event.title || 'Wedding Event'} — ${weddingData.couple.brideName} & ${weddingData.couple.groomName}`);
+  const location = encodeURIComponent(
+    [event.titleEnglish, event.address].filter(Boolean).join(', ') ||
+    [weddingData.venue.name, weddingData.venue.address].filter(Boolean).join(', ')
+  );
+  const details = encodeURIComponent(event.title || '');
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${format(start)}/${format(end)}&details=${details}&location=${location}`;
 }
 
