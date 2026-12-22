@@ -12,8 +12,7 @@ export const weddingData = {
     coupleShort: "Sumit weds Nikita",
     monogram: "S & N",
     bridePhoto: "assets/images/image1.jpg",
-    bridePhotoAlt: "Nikita and Sumit",
-    eventPhotos: []
+    bridePhotoAlt: "Nikita and Sumit"
   },
 
   hosts: {
@@ -30,7 +29,7 @@ export const weddingData = {
   },
 
   family: {
-    heading: "Mehendi · Haldi · Wedding",
+    heading: "Haldi · Mehendi · Wedding",
     groom: {
       label: "GROOM'S FAMILY",
       parents: "Late Shri Pramod Aggarwal & Smt. Rajni Aggarwal",
@@ -56,6 +55,7 @@ export const weddingData = {
     address: "Opposite Metro Pillar 695, Near Uttam Nagar West Metro Station, Delhi – 110059",
     mapQuery: "Kangana Grand Banquet, Opposite Metro Pillar 695, Uttam Nagar West, New Delhi",
     mapLink: "https://maps.app.goo.gl/bRyBuKApFEE5hXqc8",
+    // Optional https:// Google Maps embed URL. Leave "" to build the map from mapQuery.
     mapEmbedUrl: "",
     parkingNote: "Valet parking available at venue"
   },
@@ -71,8 +71,7 @@ export const weddingData = {
         dateDisplay: "19 February 2027, Friday",
         dateISO: "2027-02-19T11:00:00+05:30",
         timeDisplay: "11:00 AM",
-        mapLink: "https://maps.app.goo.gl/asoWzb7JmiHFwL8NA",
-        photo: ""
+        mapLink: "https://maps.app.goo.gl/asoWzb7JmiHFwL8NA"
       },
       {
         title: "Mehendi Ceremony",
@@ -81,8 +80,7 @@ export const weddingData = {
         dateDisplay: "19 February 2027, Friday",
         dateISO: "2027-02-19T18:00:00+05:30",
         timeDisplay: "6:00 PM",
-        mapLink: "https://maps.app.goo.gl/asoWzb7JmiHFwL8NA",
-        photo: ""
+        mapLink: "https://maps.app.goo.gl/asoWzb7JmiHFwL8NA"
       },
       {
         title: "Wedding Ceremony",
@@ -91,14 +89,12 @@ export const weddingData = {
         dateDisplay: "20 February 2027, Saturday",
         dateISO: "2027-02-20T19:00:00+05:30",
         timeDisplay: "7:00 PM",
-        mapLink: "https://maps.app.goo.gl/bRyBuKApFEE5hXqc8",
-        photo: ""
+        mapLink: "https://maps.app.goo.gl/bRyBuKApFEE5hXqc8"
       }
     ]
   },
 
   media: {
-    introImage: "assets/images/image1.jpg",
     heroVideoDesktop: "assets/videos/desktop_arti.webm",
     heroVideoMobile: "assets/videos/mobile_arti.webm",
     palaceOpeningVideo: "assets/videos/palace-opening.mp4",
@@ -106,6 +102,30 @@ export const weddingData = {
     bgMusicPrimary: "assets/audio/ganesh_mantra.mp3",
     bgMusicSecondary: "assets/audio/wedding_song.mp3",
     ogImage: "assets/images/og-image.png"
+  },
+
+  // Section headings, button captions and hints shown on the page.
+  labels: {
+    tapToOpen: "Tap to Open",
+    familyKicker: "A Celebration of Love",
+    eventsKicker: "The Celebrations",
+    eventsHeading: "Wedding Functions",
+    getDirections: "Get Directions",
+    addToCalendar: "Add to Calendar",
+    calendarHeading: "Mark Your Calendar",
+    rsvpHeading: "Will You Join Us?",
+    rsvpText: "Your presence will make our celebration even more special.",
+    rsvpNote: "Share your response with the hosts.",
+    rsvpCopied: "RSVP Message Copied",
+    venueKicker: "Venue",
+    venueHeading: "How to Reach",
+    scrollHint: "Scroll down for functions",
+    swipeHint: "Swipe to explore the functions",
+    swipeLast: "Swipe up to continue",
+    scrollEventsHint: "Scroll or use the ← → keys to explore functions",
+    scrollEventsLast: "Scroll down to continue",
+    mute: "Mute",
+    unmute: "Unmute"
   },
 
   rsvp: {

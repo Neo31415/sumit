@@ -4,33 +4,40 @@ A mobile-first, animated digital wedding invitation in Hindi (Devanagari), with 
 
 No build step. No framework. It uses vanilla JavaScript ES modules for GitHub Pages compatibility.
 
-## Modular project structure
+## Project structure
 
 ```text
-index.html
+index.html            # Page markup. Contains no wedding text; elements are filled by main.js
 css/
   style.css
   typography.css
   responsive.css
 js/
-  wedding-data.js
-  main.js
-  animations.js
-  calendar.js
+  wedding-data.js     # The single source of truth for all wedding content
+  main.js             # Reads wedding-data.js and renders the page
+scripts/
+  check-sync.mjs      # Verifies index.html and wedding-data.js agree
 assets/
-  images/
-  videos/
-  audio/
-  icons/
+  images/  videos/  audio/  icons/
 ```
+
+Load order: `index.html` loads `js/main.js`, which imports `js/wedding-data.js`.
 
 ## Edit wedding details
 
-For names, dates, family details, events, venues, media, RSVP settings and social metadata, edit only `js/wedding-data.js`. The file contains descriptive comments for non-developer editing. Do not copy wedding details into `index.html`, CSS or animation modules.
+For names, dates, family details, events, venues, media, labels, RSVP settings and social metadata, edit `js/wedding-data.js`. Every visible string on the page is rendered from that file. Do not copy wedding text into `index.html`, CSS or `main.js`.
+
+The only exception is the social-sharing tags in the `<head>` of `index.html` (see [Things that live outside the config](#things-that-live-outside-the-config)).
+
+After every edit, run:
+
+```bash
+node scripts/check-sync.mjs
+```
+
+It fails if the `<head>` tags differ from `wedding-data.js`, if text is hardcoded in `index.html`, if `main.js` writes to an element that does not exist, or if a referenced asset file is missing.
 
 The site runs directly on GitHub Pages. A build tool or backend is not required.
-
-**Live demo:** https://thesurajdev.github.io/wedding-invite/
 
 ---
 
@@ -51,121 +58,54 @@ The site runs directly on GitHub Pages. A build tool or backend is not required.
 
 ---
 
-## 📁 Project structure
-
-```
-wedding-invite/
-├── index.html          # The entire site: HTML, CSS, JS and config
-├── image1.jpg          # Intro / couple photo
-├── og-image.jpg        # Link-preview image (1200×630)
-├── desktop_arti.webm   # Hero video for desktop
-├── mobile_arti.webm    # Hero video for mobile
-├── ganesh_mantra.mp3   # Music for the hero screen
-├── wedding_song.mp3    # Music for the rest of the page
-├── README.md
-└── LICENSE
-```
-
-File names are examples. You can use any names as long as `index.html` points to them.
-
----
-
 ## 🚀 Quick start
 
-1. **Fork or clone** this repo.
+1. **Clone** this repo.
    ```bash
-   git clone https://github.com/thesurajdev/wedding-invite.git
-   cd wedding-invite
+   git clone https://github.com/Neo31415/sumit.git
+   cd sumit
    ```
-2. **Edit the config** in `index.html` (see below). Everything editable is in one JSON block.
-3. **Replace the media files** with your own.
-4. **Preview locally**: just open `index.html`, or run a tiny server:
+2. **Edit** `js/wedding-data.js`.
+3. **Replace the media files** in `assets/` with your own.
+4. **Preview locally** with a web server. Do not open `index.html` directly: browsers block ES module imports from `file://`.
    ```bash
    python3 -m http.server 8000
    # then visit http://localhost:8000
    ```
-5. **Deploy** (see [Deployment](#-deployment)).
+5. **Check** that everything is in sync: `node scripts/check-sync.mjs`.
+6. **Deploy** (see [Deployment](#-deployment)).
+
+Browsers and GitHub Pages cache JS and CSS. When you change them, bump the `?v=` number on the `main.js` script tag and the `wedding-data.js` import in `js/main.js`, and on the CSS links in `index.html`, so guests get the new version.
 
 ---
 
 ## ⚙️ Customising
 
-All content lives in one place, the `<script id="wedding-config" type="application/json">` block near the top of `<body>`. You don't need to touch the HTML or JavaScript to change text, dates, venue or media.
+All content lives in `js/wedding-data.js`, an ES module that exports `weddingData`. Main sections:
 
-```json
-{
-  "couple": {
-    "brideName": "पलक",
-    "groomName": "सूरज",
-    "coupleShort": "Palak weds Suraj"
-  },
-  "hosts": {
-    "blessingsLine": "माता-पिता एवं समस्त परिवारजनों के आशीर्वाद से",
-    "invitationNote": "सादर आमंत्रित"
-  },
-  "event": {
-    "titleHindi": "शुभ विवाह",
-    "dateDisplay": "21 November 2026, Saturday",
-    "cityLine": "नई दिल्ली"
-  },
-  "venue": {
-    "name": "Venue name",
-    "city": "Full address",
-    "mapQuery": "",
-    "mapLink": "https://maps.app.goo.gl/xxxx",
-    "parkingNote": "Valet parking available at venue"
-  },
-  "schedule": {
-    "events": [
-      {
-        "title": "हल्दी समारोह",
-        "titleEnglish": "HALDI CEREMONY",
-        "dateDisplay": "20 नवंबर 2026, शुक्रवार",
-        "dateISO": "2026-11-20T11:00:00+05:30",
-        "timeDisplay": "प्रातः 11:00 बजे",
-        "venueLine": "Residence, Vikaspuri"
-      }
-    ]
-  },
-  "media": {
-    "introImage": "image1.jpg",
-    "heroVideoDesktop": "desktop_arti.webm",
-    "heroVideoMobile": "mobile_arti.webm",
-    "bgMusicPrimary": "ganesh_mantra.mp3",
-    "bgMusicSecondary": "wedding_song.mp3"
-  },
-  "footer": {
-    "line": "आपका शुभ आगमन ही हमारे लिए सबसे बड़ा आशीर्वाद होगा"
-  }
-}
-```
-
-### Config reference
-
-| Key | What it controls |
+| Section | What it controls |
 |---|---|
-| `couple.brideName` / `groomName` | Names on the envelope card, letter and intro screen. The first letter of `brideName` appears on the wax seal. |
-| `couple.coupleShort` | Short English line in the footer and link preview. |
-| `hosts.blessingsLine` | Line above the invitation text on the intro screen. |
-| `hosts.invitationNote` | Closing line on the intro screen. |
-| `event.titleHindi` | Main title ("शुभ विवाह") used on the preloader, card and intro. |
-| `event.dateDisplay` / `cityLine` | Shown on the letter and intro screen. |
-| `venue.name` / `city` | Venue text under the map. |
-| `venue.mapQuery` | Optional search text for the embedded map. If empty, `name + city` is used. |
-| `venue.mapLink` | Link used by **Get Directions** (a Google Maps share link works well). |
-| `venue.parkingNote` | Optional extra line under the address. |
-| `schedule.events[]` | One carousel card per entry. Add as many as you like. |
-| `events[].title` | Ceremony name shown as the card heading. |
-| `events[].titleEnglish` | **Venue name** shown under the heading. |
-| `events[].address` | Optional venue address shown under the venue name. Leave `""` to hide it. |
-| `events[].mapLink` | Link opened by the red map-pin **Get Directions** button. |
-| `events[].dateISO` | Start time with timezone offset, used by **Add to Calendar** (default duration 3 hours). |
-| `media.*` | Image, video and audio paths or URLs. Leave a value empty to skip it safely. |
-| `footer.line` | Closing blessing in the footer. |
+| `couple` | Names, monogram on the wax seal, short couple line, intro photo and its alt text. |
+| `hosts` | Blessing lines, invitation note, Ganesha blessing, opening tagline, welcome message (shown as two lines, split at the first comma), venue welcome and entrance text. |
+| `family` | Heading plus the groom's and bride's family labels, parents and addresses. |
+| `event` | Main title, `dateDisplay`, `dateISO` (drives the calendar grid), `cityLine` and `calendarLabel`. |
+| `venue` | Name, address, `mapQuery`, `mapLink`, optional `mapEmbedUrl` and `parkingNote`. |
+| `schedule.events[]` | One carousel card per entry: `title`, `titleEnglish` (venue name), `address` (optional), `dateDisplay`, `dateISO`, `timeDisplay`, `mapLink`. |
+| `media` | Hero videos, palace video and poster, two music tracks, `ogImage`. Leave a value empty to skip it. |
+| `labels` | Section headings, button captions and hints such as "Get Directions" and "Add to Calendar". |
+| `rsvp` | Button text, share message and title, and optional contact name, phone and email (shown only when filled). |
+| `footer` | Closing blessing. |
+| `social` | Title, description, URL, image size and alt text for link previews. |
+
+Notes:
+
+- `venue.mapEmbedUrl` is used for the map when it starts with `https://`. Otherwise the map is built from `venue.mapQuery`, or from `name + address`.
+- The calendar grid is built from the date part of `event.dateISO`. Keep `dateDisplay` in step with it.
+- Each event's **Add to Calendar** button uses its `dateISO` (default duration 3 hours).
 
 ### Things that live outside the config
 
-Because social crawlers do **not** run JavaScript, these must be edited directly in `<head>`:
+Social crawlers (WhatsApp, Telegram, Facebook) do **not** run JavaScript, so these tags must be written statically in the `<head>` of `index.html`. `main.js` refreshes them for browsers, and `scripts/check-sync.mjs` fails if they drift from `wedding-data.js`:
 
 - `<title>` and `<meta name="description">`
 - All `og:*` and `twitter:*` tags (title, description, `og:url`, `og:image`)
@@ -252,7 +192,7 @@ Works on current versions of Chrome, Edge, Safari (iOS and macOS), Firefox and S
 
 | Part | Idea |
 |---|---|
-| **Config block** | A JSON `<script>` is parsed at load and pushed into the DOM, so content and code stay separate. |
+| **Data module** | `js/wedding-data.js` is imported by `js/main.js` and rendered into the DOM, so content and code stay separate. |
 | **Scroll lock** | Scrolling is disabled on load. It unlocks only when the letter fills the screen, and locks again when the guest returns to the envelope. |
 | **Envelope → letter** | The SVG card's on-screen position is measured with `getBoundingClientRect()`. A fixed overlay card starts at exactly that rectangle and animates to full viewport size. |
 | **Clean hand-off** | While the letter dissolves, the intro's text is held hidden, then released so it rises in without overlapping. |

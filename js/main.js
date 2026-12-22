@@ -1,4 +1,4 @@
-import { weddingData as CONFIG } from './wedding-data.js';
+import { weddingData as CONFIG } from './wedding-data.js?v=3';
 
 (function () {
   "use strict";
@@ -38,8 +38,7 @@ import { weddingData as CONFIG } from './wedding-data.js';
   setText('blessingsLine', CONFIG.hosts.blessingsLine);
   setText('invitationNote', CONFIG.hosts.invitationNote);
 
-  var introTitle = document.getElementById('introTitle');
-  if (introTitle) introTitle.textContent = 'Wedding Invitation';
+  setText('introTitle', CONFIG.event.titleHindi);
 
   var introNames = document.getElementById('introNames');
   if (introNames) {
@@ -120,8 +119,59 @@ import { weddingData as CONFIG } from './wedding-data.js';
     }
   }
 
-  var introImg = document.getElementById('introImage');
-  if (introImg && CONFIG.media.introImage) introImg.src = CONFIG.media.introImage;
+  // Static copy: every visible string comes from wedding-data.js.
+  var L = CONFIG.labels || {};
+  setText('preloaderBlessing', CONFIG.hosts.ganeshBlessing);
+  setText('heroBlessing', CONFIG.hosts.ganeshBlessing);
+  setText('letterTop', CONFIG.hosts.ganeshBlessing);
+  setText('preloaderTagline', CONFIG.hosts.openingTagline);
+  (function renderShloka() {
+    var text = String(CONFIG.hosts.welcomeMessage || '');
+    var comma = text.indexOf(',');
+    setText('heroShlokaLine1', comma === -1 ? text : text.slice(0, comma + 1).trim());
+    setText('heroShlokaLine2', comma === -1 ? '' : text.slice(comma + 1).trim());
+  })();
+  setText('inviteLabel', L.tapToOpen);
+  setText('familyKicker', L.familyKicker);
+  setText('eventsKicker', L.eventsKicker);
+  setText('eventsHeading', L.eventsHeading);
+  setText('ceremonyDirectionsLabel', L.getDirections);
+  setText('addToCalendarLabel', L.addToCalendar);
+  setText('ceremonyHintMobile', L.swipeHint);
+  setText('ceremonyHintDesktop', L.scrollEventsHint);
+  setText('calendarKicker', CONFIG.event.calendarLabel);
+  setText('calendarHeading', L.calendarHeading);
+  setText('rsvpHeading', L.rsvpHeading);
+  setText('rsvpText', L.rsvpText);
+  setText('rsvpShareBtn', CONFIG.rsvp.buttonText);
+  setText('rsvpNote', L.rsvpNote);
+  setText('venueKicker', L.venueKicker);
+  setText('venueHeading', L.venueHeading);
+  setText('venueWelcome', CONFIG.hosts.venueWelcome);
+  setText('venueDirectionsLabel', L.getDirections);
+  setText('scrollHintLabel', L.scrollHint);
+
+  // Optional RSVP contact details; shown only when filled in.
+  (function renderRsvpContact() {
+    var box = document.getElementById('rsvpContact');
+    if (!box) return;
+    var r = CONFIG.rsvp || {};
+    var phone = String(r.contactPhone || '').trim();
+    var email = String(r.contactEmail || '').trim();
+    var name = String(r.contactName || '').trim();
+    var validPhone = /^\+?[0-9][0-9\s-]{6,19}$/.test(phone);
+    var validEmail = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email);
+    if (name) { var n = document.createElement('div'); n.textContent = name; box.appendChild(n); }
+    if (validPhone) {
+      var a = document.createElement('a'); a.href = 'tel:' + phone.replace(/[\s-]/g, ''); a.textContent = phone;
+      a.className = 'underline'; box.appendChild(a);
+    }
+    if (validEmail) {
+      var m = document.createElement('a'); m.href = 'mailto:' + email; m.textContent = email;
+      m.className = 'underline block'; box.appendChild(m);
+    }
+    box.hidden = !box.childNodes.length;
+  })();
 
   // Venue + map
   var venueNameLink = document.getElementById('venueNameLink');
@@ -132,7 +182,10 @@ import { weddingData as CONFIG } from './wedding-data.js';
   if (venueCityLink) { venueCityLink.textContent = CONFIG.venue.address || ''; venueCityLink.href = venueMapUrl; }
   
   var mapFrame = document.getElementById('venueMapFrame');
-  if (mapFrame && embedQuery) {
+  var embedUrl = String(CONFIG.venue.mapEmbedUrl || '').trim();
+  if (mapFrame && /^https:\/\//.test(embedUrl)) {
+    mapFrame.src = embedUrl;
+  } else if (mapFrame && embedQuery) {
     mapFrame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(embedQuery) + '&t=&z=15&ie=UTF8&iwloc=&output=embed';
   }
   var directionsLink = document.getElementById('venueDirectionsLink');
@@ -140,8 +193,10 @@ import { weddingData as CONFIG } from './wedding-data.js';
   if (CONFIG.venue.parkingNote) {
     var venueCityEl = document.getElementById('venueCityLink');
     if (venueCityEl) {
-      venueCityEl.insertAdjacentHTML('afterend',
-        '<p class="text-sm text-ink/60 mt-1">' + CONFIG.venue.parkingNote + '</p>');
+      var parking = document.createElement('p');
+      parking.className = 'text-sm text-ink/60 mt-1';
+      parking.textContent = CONFIG.venue.parkingNote;
+      venueCityEl.insertAdjacentElement('afterend', parking);
     }
   }
 
@@ -201,27 +256,14 @@ import { weddingData as CONFIG } from './wedding-data.js';
   setText('familyBrideName', CONFIG.couple.brideName);
   setText('familyBrideAddress', CONFIG.family.bride.address);
 
-  var timeline = document.getElementById('eventTimeline');
-  if (timeline) {
-    (CONFIG.schedule.events || []).forEach(function (ev) {
-      var card = document.createElement('article');
-      card.className = 'story-event';
-      var title = document.createElement('div'); title.className = 'event-name'; title.textContent = ev.title || 'Celebration';
-      var date = document.createElement('div'); date.className = 'event-date mt-1'; date.textContent = ev.dateDisplay || '';
-      var time = document.createElement('div'); time.className = 'event-meta mt-2'; time.textContent = ev.timeDisplay || '';
-      var place = document.createElement('div'); place.className = 'event-meta'; place.textContent = [ev.titleEnglish, ev.address].filter(Boolean).join(', ');
-      card.appendChild(title); card.appendChild(date); card.appendChild(time); card.appendChild(place);
-      timeline.appendChild(card);
-    });
-  }
-
-  // Build the month grid from the configured main wedding date; no event dates are guessed.
+  // Build the month grid from event.dateISO; no event dates are guessed.
   (function renderWeddingCalendar() {
-    var match = String(CONFIG.event.dateDisplay || '').match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    // Read the date part of dateISO as text so the visitor's timezone cannot shift the day.
+    var match = String(CONFIG.event.dateISO || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!match) return;
-    var day = Number(match[1]), monthName = match[2], year = Number(match[3]);
-    var monthIndex = new Date(Date.parse(monthName + ' 1, ' + year)).getMonth();
-    if (!Number.isFinite(monthIndex)) return;
+    var year = Number(match[1]), monthIndex = Number(match[2]) - 1, day = Number(match[3]);
+    var monthName = ['January','February','March','April','May','June','July','August','September','October','November','December'][monthIndex];
+    if (!monthName) return;
     setText('calendarMonth', monthName + ' ' + year);
     setText('calendarDateLabel', CONFIG.event.dateDisplay);
     var grid = document.getElementById('weddingCalendar');
@@ -244,14 +286,14 @@ import { weddingData as CONFIG } from './wedding-data.js';
   // RSVP uses the visitor's native share sheet so the response can be sent to the hosts.
   var rsvpShareBtn = document.getElementById('rsvpShareBtn');
   if (rsvpShareBtn) rsvpShareBtn.addEventListener('click', function () {
-    var message = 'We are happy to confirm our attendance for ' +
-      [CONFIG.couple.brideName, CONFIG.couple.groomName].filter(Boolean).join(' & ') +
-      ' wedding on ' + (CONFIG.event.dateDisplay || '') + '.';
+    var message = [CONFIG.rsvp.message,
+      [CONFIG.couple.groomName, CONFIG.couple.brideName].filter(Boolean).join(' & '),
+      CONFIG.event.dateDisplay].filter(Boolean).join(' — ') + '.';
     if (navigator.share) {
-      navigator.share({ title: 'Wedding RSVP', text: message }).catch(function () {});
+      navigator.share({ title: CONFIG.rsvp.shareTitle, text: message }).catch(function () {});
     } else if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(message).then(function () {
-        rsvpShareBtn.textContent = 'RSVP Message Copied';
+        rsvpShareBtn.textContent = L.rsvpCopied || CONFIG.rsvp.buttonText;
       }).catch(function () { window.prompt('Copy your RSVP message:', message); });
     } else {
       window.prompt('Copy your RSVP message:', message);
@@ -344,8 +386,8 @@ import { weddingData as CONFIG } from './wedding-data.js';
     function updateHint() {
       var last = current === events.length - 1;
       if (hintIcons) hintIcons.style.display = last ? 'none' : '';
-      if (hintMobile) hintMobile.textContent = last ? 'Swipe up to continue' : 'Swipe to explore the functions';
-      if (hintDesktop) hintDesktop.textContent = last ? 'Scroll down to continue' : 'Scroll or use the ← → keys to explore functions';
+      if (hintMobile) hintMobile.textContent = last ? L.swipeLast : L.swipeHint;
+      if (hintDesktop) hintDesktop.textContent = last ? L.scrollEventsLast : L.scrollEventsHint;
     }
 
     function render() {
@@ -624,7 +666,7 @@ import { weddingData as CONFIG } from './wedding-data.js';
   var musicToggleIcon = document.getElementById('musicToggleIcon');
   function syncMusicControl() {
     [bgAudioEl, bgAudioSecondaryEl].forEach(function (audio) { if (audio) audio.muted = musicMuted; });
-    if (musicToggleText) musicToggleText.textContent = musicMuted ? 'Unmute' : 'Mute';
+    if (musicToggleText) musicToggleText.textContent = musicMuted ? L.unmute : L.mute;
     if (musicToggleIcon) musicToggleIcon.textContent = musicMuted ? '♪̸' : '♫';
     if (musicToggle) {
       musicToggle.setAttribute('aria-label', musicMuted ? 'Unmute background music' : 'Mute background music');
@@ -816,7 +858,7 @@ import { weddingData as CONFIG } from './wedding-data.js';
   var heroVisible = true;
 
   setText('letterTitle', CONFIG.event.titleHindi);
-  setText('letterNames', (CONFIG.couple.brideName || '') + ' ❋ ' + (CONFIG.couple.groomName || ''));
+  setText('letterNames', (CONFIG.couple.groomName || '') + ' ❋ ' + (CONFIG.couple.brideName || ''));
   setText('letterBottom', [CONFIG.event.dateDisplay, CONFIG.event.cityLine].filter(Boolean).join(' · '));
   if (inviteCardBtn) inviteCardBtn.style.transition = 'opacity .5s ease';
 
