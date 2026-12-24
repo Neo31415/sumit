@@ -49,3 +49,8 @@ small,
   font-family: var(--font-serif) !important;
   font-style: normal;
 }
+
+/* Ceremony card title: scales from phones up to desktop */
+#ceremonyTitle {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+}
