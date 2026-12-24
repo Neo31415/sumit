@@ -1274,7 +1274,9 @@
   var autoTourRunning = false;
   var autoTourPos = 0;          // float scroll position owned by the tour
   var autoTourLastY = 0;        // last scrollY the tour wrote, to detect manual scrolling
-  var autoTourSpeed = 50;       // pixels per second: deliberately slow and subtle
+  // Phones get a calmer pace; desktop keeps the original 50px/s.
+  var autoTourSpeed = window.matchMedia('(max-width: 767px)').matches ? 42 : 50;
+  var autoTourRampMs = 1200;     // eases in from a standstill so the start is gentle
   var autoTourSavedBehavior = '';
   var autoTourSavedSnap = '';
 
@@ -1321,6 +1323,7 @@
     addTourListeners();
 
     var lastTime = 0;
+    var rampT = 0;
     function tick(timestamp) {
       if (!autoTourRunning) return;
       var maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
@@ -1339,10 +1342,15 @@
       if (!lastTime) lastTime = timestamp;
       var delta = Math.min((timestamp - lastTime) / 1000, 0.05);
       lastTime = timestamp;
+      rampT += delta * 1000;
 
-      // Accumulate in floats and write whole-pixel targets only when they change,
-      // so small per-frame steps do not get lost to rounding.
-      autoTourPos = Math.min(maxScroll, autoTourPos + autoTourSpeed * delta);
+      // Ease in: a smoothstep from 0 to full speed over autoTourRampMs.
+      var k = Math.min(rampT / autoTourRampMs, 1);
+      var ease = k * k * (3 - 2 * k);
+
+      // Accumulate in floats and write only whole-pixel targets that changed,
+      // so the tour never sends redundant scroll calls.
+      autoTourPos = Math.min(maxScroll, autoTourPos + autoTourSpeed * ease * delta);
       var target = Math.round(autoTourPos);
       if (target !== window.scrollY) {
         window.scrollTo(0, target);
