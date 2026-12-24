@@ -1,6 +1,6 @@
 # 🪔 Wedding Invite — Interactive Hindi Wedding Invitation
 
-A mobile-first, animated digital wedding invitation in Hindi (Devanagari), with a temple-door entrance, an envelope that opens into a full-screen invitation card, a multi-event schedule carousel, venue map and background music.
+A mobile-first, animated digital wedding invitation in Hindi (Devanagari), with a temple-door entrance, an envelope that opens to reveal the invitation, a multi-event schedule carousel, venue map and background music.
 
 No build step. No framework. The whole invitation is one standalone `index.html` (plus a `css/` folder and the `assets/` media), so it also opens by double-clicking the file.
 
@@ -20,7 +20,7 @@ assets/
 
 Open `index.html` and edit the text where it appears. There is no separate data file and nothing to keep in sync.
 
-- **Names, dates, blessings, family details, venue, labels and the RSVP button**: plain text in the HTML. Search for the old value and replace it. The page repeats the names and date in several places (intro, invitation card, letter, calendar, footer and the `<head>` tags), so use find-and-replace.
+- **Names, dates, blessings, family details, venue, labels and the RSVP button**: plain text in the HTML. Search for the old value and replace it. The page repeats the names and date in several places (intro, envelope card, calendar, footer and the `<head>` tags), so use find-and-replace.
 - **Hindi shloka on the first screen**: the `<p id="heroShloka">` element. Put `<br>` between lines.
 - **Event cards, Add to Calendar and the RSVP message**: the `EDIT HERE` block at the top of the `<script>` at the bottom of the file (`EVENTS`, `CALENDAR_TITLE_NAMES`, `DEFAULT_LOCATION`, `RSVP_*`, `HINT_*`, `MUTE_LABEL`, `UNMUTE_LABEL`).
 - **Calendar grid**: the `data-date="YYYY-MM-DD"` attribute on `<div id="weddingCalendar">`.
@@ -37,7 +37,7 @@ The site runs directly on GitHub Pages. A build tool or backend is not required.
 ## ✨ Features
 
 - **Temple door entrance**: tap the door to open it; background music starts on that first tap (browsers require a user gesture for audio).
-- **Real envelope animation**: the seal lifts, the flap unfolds, the card slides out and is pulled toward the viewer until it fills the screen. Scrolling back to the top slides it back into the envelope.
+- **Real envelope animation**: the seal lifts, the flap unfolds and the card slides out. A golden glow then covers the screen, the page cuts to the invitation underneath, and the glow lifts while the photo settles and the text rises in. The Ganesh welcome screen is shown only once.
 - **Locked scrolling**: guests can't scroll past the first screen until they open the invitation.
 - **Intro screen**: couple photo, names, date and city, with falling marigold and rose petals.
 - **Event carousel**: Haldi, Mehandi, Wedding, or any events you add. Swipe, scroll, use arrow keys, dots or buttons. Each card has an **Add to Calendar** (Google Calendar) button.
@@ -108,11 +108,11 @@ colors: {
 }
 ```
 
-Fonts: **Yatra One** (headings), **Mukta** (body), **Cormorant Garamond** (italic accents), loaded from Google Fonts.
+Fonts, loaded from Google Fonts: **Cormorant Garamond** (headings, names and italic invitation wording), **Cinzel** (the date and city capitals on the first page), **Manrope** (buttons and small labels) and **Noto Serif Devanagari** (Hindi). To change the first page typography, edit the "Page 1 typography" block in `css/style.css`.
 
 ### Animation timing
 
-The envelope sequence is controlled by the `later(...)` timers in the *"ENVELOPE ↔ LETTER"* section of the script. The card grow/shrink speed (`.9s`) is set in the `#letterCard.anim` CSS rule.
+The envelope and transition sequence is controlled by the `later(...)` timers in the *"ENVELOPE"* section of the script (`COVER_MS` and `LIFT_MS` set the glow speed). The glow look is in the `#transitionVeil` CSS rules, and the photo zoom is in `#introImage` / `#intro.pre-reveal`. Visitors with "reduce motion" on skip the glow and see a direct cut.
 
 ---
 
@@ -159,7 +159,7 @@ The names, dates and venue in this repo's demo are those of the original couple.
 
 - Plain **HTML, CSS and JavaScript** (no build tools)
 - **Tailwind CSS** via the Play CDN, for utility classes
-- **Google Fonts**: Yatra One, Mukta, Cormorant Garamond
+- **Google Fonts**: Cormorant Garamond, Cinzel, Manrope, Noto Serif Devanagari
 - **Google Maps** embed and **Google Calendar** template links
 
 > The Tailwind Play CDN is great for a single invitation page. For a high-traffic production site, you can compile Tailwind to a static CSS file instead.
@@ -175,9 +175,9 @@ Works on current versions of Chrome, Edge, Safari (iOS and macOS), Firefox and S
 | Part | Idea |
 |---|---|
 | **Single file** | Content, markup and the behaviour script all live in `index.html`; only CSS and media are separate files. |
-| **Scroll lock** | Scrolling is disabled on load. It unlocks only when the letter fills the screen, and locks again when the guest returns to the envelope. |
-| **Envelope → letter** | The SVG card's on-screen position is measured with `getBoundingClientRect()`. A fixed overlay card starts at exactly that rectangle and animates to full viewport size. |
-| **Clean hand-off** | While the letter dissolves, the intro's text is held hidden, then released so it rises in without overlapping. |
+| **Scroll lock** | Scrolling is disabled on load. It unlocks once the envelope has opened. |
+| **Envelope** | Tapping it lifts the seal, opens the flap and slides the card out. The `#transitionVeil` glow then covers the Ganesh page, the page jumps to the intro and removes the Ganesh page, and the glow lifts. |
+| **Intro reveal** | While the glow covers the screen the intro is held hidden (`intro-veiled`) and the photo is slightly zoomed (`pre-reveal`). When the glow lifts, the photo settles and the text and petals rise in. |
 | **Navigation hints** | A single scroll hint (also a button) is shown only where scrolling is the correct next action. The carousel section shows its own swipe hint until the last event. |
 | **Music** | Two `<audio>` elements cross-fade based on which section is visible. |
 

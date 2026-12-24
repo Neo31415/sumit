@@ -45,9 +45,7 @@ small,
 #familyBrideName,
 .story-heading,
 .story-event .event-name,
-#ceremonyTitle,
-#letterTitle,
-#letterNames {
+#ceremonyTitle {
   font-family: var(--font-serif) !important;
   font-style: normal;
 }
